@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ADITYA VISIONS SCRATCH & WIN</title>
+<style>
+    body {
+        margin: 0;
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #ff9a9e 0%, #fad0c4 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+    }
+
+    .container {
+        background: white;
+        padding: 25px;
+        border-radius: 20px;
+        box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 350px;
+    }
+
+    h2 {
+        margin-bottom: 20px;
+        color: #ff6f61;
+    }
+
+    input[type="text"],
+    input[type="tel"],
+    input[type="file"] {
+        width: 90%;
+        padding: 10px;
+        margin: 8px 0;
+        border-radius: 10px;
+        border: 1px solid #ccc;
+        outline: none;
+        font-size: 16px;
+    }
+
+    input[type="text"]:focus,
+    input[type="tel"]:focus {
+        border-color: #ff6f61;
+    }
+
+    a.review-btn {
+        display: inline-block;
+        background: #ff6f61;
+        color: white;
+        padding: 10px 20px;
+        border-radius: 15px;
+        text-decoration: none;
+        font-weight: bold;
+        margin-bottom: 10px;
+        transition: background 0.3s;
+    }
+
+    a.review-btn:hover {
+        background: #ff3b2f;
+    }
+
+    button {
+        background: #ff9a9e;
+        border: none;
+        padding: 12px 25px;
+        border-radius: 15px;
+        cursor: pointer;
+        font-size: 16px;
+        color: white;
+        font-weight: bold;
+        transition: background 0.3s, transform 0.2s;
+        margin-top: 10px;
+    }
+
+    button:hover {
+        background: #ff6f61;
+        transform: translateY(-2px);
+    }
+
+    #msg {
+        color: #ff3b2f;
+        font-weight: bold;
+        margin-top: 10px;
+    }
+
+    #card {
+        display: none;
+        margin-top: 20px;
+        position: relative;
+        width: 300px;
+        height: 180px;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 8px 20px rgba(0,0,0,0.3);
+        background: linear-gradient(135deg, #fceabb 0%, #f8b500 100%);
+    }
+
+    #scratchCanvas {
+        border: none;
+        cursor: pointer;
+        position: absolute;
+        top:0; left:0;
+    }
+
+    #rewardText {
+        position: absolute;
+        top: 50%; left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 20px; 
+        font-weight: bold; 
+        z-index: 1; 
+        pointer-events: none; 
+        color: #2b2b2b;
+        text-shadow: 1px 1px 3px #fff;
+        display: none;
+    }
+
+    .instagram-link {
+        margin-top: 25px;
+        font-size: 14px;
+        text-align: center;
+    }
+
+    .instagram-link a {
+        text-decoration: none;
+        color: #E4405F;
+        font-weight: bold;
+    }
+</style>
+</head>
+<body>
+<div class="container">
+    <h2>⭐ ADITYA VISIONS ⭐</h2>
+    <h2>⭐ SCRATCH & WIN ⭐</h2>
+
+    <input type="text" id="custName" placeholder="Customer Name"><br>
+    <input type="tel" id="custMobile" placeholder="Mobile Number (10 digits)" 
+           maxlength="10" 
+           inputmode="numeric" 
+           oninput="this.value=this.value.replace(/[^0-9]/g,'')"><br>
+    
+    <!-- Google Review Link -->
+    <a class="review-btn"
+        href="https://g.page/adityavisions/review?gm"
+        target="_blank">
+         Google Review ⭐⭐⭐⭐⭐
+    </a><br>
+
+    <!-- Screenshot Upload -->
+    <input type="file" id="reviewUpload" accept="image/*" style="margin-top:10px;"><br>
+
+    <button id="unlockBtn" onclick="unlockScratch()">
+        Unlock Scratch Card
+    </button>
+    
+    <p id="msg"></p>
+
+    <div id="card">
+        <span id="rewardText"></span>
+        <canvas id="scratchCanvas" width="300" height="180"></canvas>
+    </div>
+
+    <div class="instagram-link">
+        For exclusive offers & latest updates, follow us on 
+        <a href="https://www.instagram.com/adityavisions" target="_blank">Instagram</a>
+    </div>
+</div>
+
+<script>
+const rewards = [
+    "💰 Cash Back ₹20",
+    "💰 Cash Back ₹50",
+    "🎁 Discount Rs 200 on TWS/Neckband/Smartwatch",
+    "🎁 Discount Rs 200 on SmartWatch",
+    "🎉 Discount of Rs 200 on Next Smartphone Purchase"
+];
+
+function unlockScratch() {
+    const name = document.getElementById('custName').value.trim();
+    const mobile = document.getElementById('custMobile').value.trim();
+    const upload = document.getElementById('reviewUpload').files[0];
+    const msg = document.getElementById('msg');
+    const unlockBtn = document.getElementById('unlockBtn');
+
+    if (!name) { msg.textContent = "Please enter your name."; return; }
+    if (mobile.length !== 10) { msg.textContent = "Please enter a valid 10-digit mobile number."; return; }
+    if (!upload) { msg.textContent = "Please upload a screenshot of your review."; return; }
+
+    msg.textContent = "Scratch card unlocked! Scratch to reveal your reward.";
+    document.getElementById('card').style.display = 'block';
+    unlockBtn.disabled = true;
+
+    const reward = rewards[Math.floor(Math.random() * rewards.length)];
+    const rewardText = document.getElementById('rewardText');
+    rewardText.textContent = reward;
+    rewardText.style.display = 'none';
+
+    initScratch();
+
+    // Optional: log customer data (can later use for WhatsApp/email)
+    console.log("Customer Name:", name);
+    console.log("Mobile Number:", mobile);
+    console.log("Screenshot File:", upload.name);
+}
+
+function initScratch() {
+    const canvas = document.getElementById('scratchCanvas');
+    const ctx = canvas.getContext('2d');
+
+    ctx.fillStyle = '#C0C0C0';
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
+    ctx.globalCompositeOperation = 'destination-out';
+
+    let isDrawing = false;
+    let rewardRevealed = false;
+
+    function draw(x, y) {
+        ctx.beginPath();
+        ctx.arc(x, y, 20, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (!rewardRevealed) {
+            const imageData = ctx.getImageData(0, 0, canvas.width, canvas.height);
+            let scratched = 0;
+            for (let i = 0; i < imageData.data.length; i += 4) {
+                if (imageData.data[i+3] === 0) scratched++;
+            }
+            if (scratched > imageData.data.length * 0.5 / 4) {
+                document.getElementById('rewardText').style.display = 'block';
+                rewardRevealed = true;
+            }
+        }
+    }
+
+    canvas.addEventListener('mousedown', () => isDrawing = true);
+    canvas.addEventListener('mouseup', () => isDrawing = false);
+    canvas.addEventListener('mouseleave', () => isDrawing = false);
+    canvas.addEventListener('mousemove', (e) => { if(isDrawing) draw(e.offsetX, e.offsetY); });
+
+    canvas.addEventListener('touchstart', (e) => { isDrawing = true; e.preventDefault(); });
+    canvas.addEventListener('touchend', () => isDrawing = false);
+    canvas.addEventListener('touchmove', (e) => {
+        e.preventDefault();
+        if(!isDrawing) return;
+        const rect = canvas.getBoundingClientRect();
+        const touch = e.touches[0];
+        draw(touch.clientX - rect.left, touch.clientY - rect.top);
+    });
+}
+</script>
+</body>
+</html>
